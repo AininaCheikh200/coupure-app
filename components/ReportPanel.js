@@ -95,7 +95,11 @@ function SignedIn({ email, quartiers }) {
           ].map(([value, label, color]) => (
             <label
               key={value}
-              className={`${ui.buttonSecondary} cursor-pointer ${kind === value ? `${color} border-edge-strong text-[#111]` : ""}`}
+              className={`${ui.buttonBase} cursor-pointer ${
+                kind === value
+                  ? `${color} border-edge-strong text-[#111]`
+                  : "bg-surface text-ink-3 hover:bg-surface-2"
+              }`}
             >
               <input
                 type="radio"

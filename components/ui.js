@@ -4,6 +4,7 @@ const buttonBase =
   "inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-edge px-4 text-[15px] font-extrabold shadow-sm transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50";
 
 export const ui = {
+  buttonBase,
   button: `${buttonBase} bg-yellow text-[#111] hover:brightness-95`,
   buttonSecondary: `${buttonBase} bg-surface text-ink hover:bg-surface-2`,
   input:
