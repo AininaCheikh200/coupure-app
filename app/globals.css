@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  --color-paper: #f7f5f0;
+  --color-paper-2: #f2efe8;
+  --color-surface: #fdfcf9;
+  --color-surface-2: #efebe3;
+  --color-field: #ffffff;
+  --color-ink: #2a2723;
+  --color-ink-2: #4d4943;
+  --color-ink-3: #6e6a62;
+  --color-ink-4: #9e998f;
+  --color-edge: #2a272321;
+  --color-edge-strong: #2a27233d;
+  --color-hover: #2a27230a;
+
+  --color-yellow: #f6dc84;
+  --color-mint: #aee3c6;
+  --color-coral: #f3b1a8;
+  --color-blue: #a9b5ef;
+  --color-cyan: #a8dde3;
+  --color-focus: #3554f5;
+  --color-success: #12804a;
+  --color-danger: #d4291b;
+  --color-danger-soft: #d4291b1a;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-sm: 0 1px 2px #2a27230f;
+  --shadow-md: 0 1px 2px #2a27230d, 0 4px 14px #2a27230f;
+  --shadow-lg: 0 2px 4px #2a27230d, 0 12px 28px #2a272314;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
