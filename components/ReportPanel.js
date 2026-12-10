@@ -16,7 +16,7 @@ function authError(error) {
   return AUTH_ERRORS[error.code] || `Erreur : ${error.message}`;
 }
 
-export default function ReportPanel() {
+export default function ReportPanel({ quartiers }) {
   const [session, setSession] = useState(null);
   const [open, setOpen] = useState(false);
 
@@ -37,7 +37,7 @@ export default function ReportPanel() {
   return (
     <div className={`${ui.card} mt-6 max-w-md p-5`}>
       {session ? (
-        <SignedIn email={session.user.email} />
+        <SignedIn email={session.user.email} quartiers={quartiers} />
       ) : (
         <SignIn />
       )}
@@ -45,21 +45,19 @@ export default function ReportPanel() {
   );
 }
 
-const MOUGHATAAS = [
-  "Arafat", "Dar Naïm", "El Mina", "Ksar", "Riyad",
-  "Sebkha", "Tevragh Zeina", "Teyarett", "Toujounine",
-];
-
 function reportError(error) {
   if (error.code === "23505")
     return "Vous avez déjà signalé cette coupure ici. Elle est encore en cours.";
+  if (error.code === "23503") return "Ce quartier n'existe pas dans cette moughataa.";
   if (error.code === "23514") return "Vérifiez les informations saisies.";
   return `Erreur : ${error.message}`;
 }
 
-function SignedIn({ email }) {
+function SignedIn({ email, quartiers }) {
+  const moughataas = [...new Set(quartiers.map((q) => q.moughataa))];
   const [kind, setKind] = useState("electricite");
   const [moughataa, setMoughataa] = useState("");
+  const [quartier, setQuartier] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -71,7 +69,7 @@ function SignedIn({ email }) {
     setError("");
     const { error } = await supabase
       .from("reports")
-      .insert({ kind, moughataa, note: note.trim() || null });
+      .insert({ kind, moughataa, quartier, note: note.trim() || null });
     setBusy(false);
     if (error) return setError(reportError(error));
     setDone(true);
@@ -113,20 +111,44 @@ function SignedIn({ email }) {
         </div>
       </fieldset>
 
-      <label className="mt-3 block">
-        <span className={ui.label}>Moughataa (quartier)</span>
-        <select
-          className={`${ui.input} mt-1`}
-          required
-          value={moughataa}
-          onChange={(e) => setMoughataa(e.target.value)}
-        >
-          <option value="" disabled>Choisissez votre moughataa</option>
-          {MOUGHATAAS.map((m) => (
-            <option key={m}>{m}</option>
-          ))}
-        </select>
-      </label>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <label className="block">
+          <span className={ui.label}>Moughataa</span>
+          <select
+            className={`${ui.input} mt-1`}
+            required
+            value={moughataa}
+            onChange={(e) => {
+              setMoughataa(e.target.value);
+              setQuartier("");
+            }}
+          >
+            <option value="" disabled>Choisissez</option>
+            {moughataas.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className={ui.label}>Quartier</span>
+          <select
+            className={`${ui.input} mt-1`}
+            required
+            disabled={!moughataa}
+            value={quartier}
+            onChange={(e) => setQuartier(e.target.value)}
+          >
+            <option value="" disabled>
+              {moughataa ? "Choisissez" : "D'abord la moughataa"}
+            </option>
+            {quartiers
+              .filter((q) => q.moughataa === moughataa)
+              .map((q) => (
+                <option key={q.name}>{q.name}</option>
+              ))}
+          </select>
+        </label>
+      </div>
 
       <label className="mt-3 block">
         <span className={ui.label}>Précision (facultatif, 140 caractères max)</span>

@@ -21,16 +21,16 @@ where user_id in (
   ]) as e
 );
 
-insert into public.reports (user_id, kind, moughataa, note, created_at, resolved_at) values
-  (md5('fatimetou@example.com')::uuid, 'electricite', 'Teyarett', 'Coupure près du marché, les frigos sont à l''arrêt.', now() - interval '12 minutes', null),
-  (md5('mariem@example.com')::uuid, 'eau', 'Teyarett', null, now() - interval '25 minutes', null),
-  (md5('aicha@example.com')::uuid, 'electricite', 'Tevragh Zeina', 'Plus de courant depuis 10 h, toute la rue est touchée.', now() - interval '35 minutes', null),
-  (md5('mariem@example.com')::uuid, 'electricite', 'Ksar', 'Courant coupé dans tout le quartier.', now() - interval '50 minutes', null),
-  (md5('sidi@example.com')::uuid, 'electricite', 'Riyad', 'Plus de courant depuis une heure.', now() - interval '70 minutes', null),
-  (md5('sidi@example.com')::uuid, 'eau', 'Dar Naïm', 'L''eau ne coule plus depuis ce matin.', now() - interval '2 hours', null),
-  (md5('moussa@example.com')::uuid, 'eau', 'Arafat', 'Pas d''eau au robinet depuis hier soir.', now() - interval '3 hours', null),
-  (md5('moussa@example.com')::uuid, 'electricite', 'El Mina', 'Coupure depuis 8 h, sans prévenir.', now() - interval '4 hours', null),
-  (md5('fatimetou@example.com')::uuid, 'eau', 'Toujounine', 'Plus d''eau dans tout le quartier.', now() - interval '4 hours 30 minutes', null),
-  (md5('aicha@example.com')::uuid, 'eau', 'Sebkha', 'Pas d''eau depuis ce matin.', now() - interval '5 hours', null),
-  (md5('moussa@example.com')::uuid, 'electricite', 'Tevragh Zeina', 'Coupure ce matin.', now() - interval '6 hours', now() - interval '4 hours'),
-  (md5('sidi@example.com')::uuid, 'eau', 'Ksar', 'Pas d''eau toute la nuit.', now() - interval '9 hours', now() - interval '5 hours');
+insert into public.reports (user_id, kind, moughataa, quartier, note, created_at, resolved_at) values
+  (md5('fatimetou@example.com')::uuid, 'electricite', 'Teyarett', 'Centre', 'Coupure près du marché, les frigos sont à l''arrêt.', now() - interval '12 minutes', null),
+  (md5('mariem@example.com')::uuid, 'eau', 'Teyarett', 'Centre', null, now() - interval '25 minutes', null),
+  (md5('aicha@example.com')::uuid, 'electricite', 'Tevragh Zeina', 'Las Palmas', 'Plus de courant depuis 10 h, toute la rue est touchée.', now() - interval '35 minutes', null),
+  (md5('mariem@example.com')::uuid, 'electricite', 'Ksar', 'Cité SMAR', 'Courant coupé dans tout le quartier.', now() - interval '50 minutes', null),
+  (md5('sidi@example.com')::uuid, 'electricite', 'Riyad', 'PK 10', 'Plus de courant depuis une heure.', now() - interval '70 minutes', null),
+  (md5('sidi@example.com')::uuid, 'eau', 'Dar Naïm', 'Centre', 'L''eau ne coule plus depuis ce matin.', now() - interval '2 hours', null),
+  (md5('moussa@example.com')::uuid, 'eau', 'Arafat', 'Carrefour', 'Pas d''eau au robinet depuis hier soir.', now() - interval '3 hours', null),
+  (md5('moussa@example.com')::uuid, 'electricite', 'El Mina', 'Sixième', 'Coupure depuis 8 h, sans prévenir.', now() - interval '4 hours', null),
+  (md5('fatimetou@example.com')::uuid, 'eau', 'Toujounine', 'Centre', 'Plus d''eau dans tout le quartier.', now() - interval '4 hours 30 minutes', null),
+  (md5('aicha@example.com')::uuid, 'eau', 'Sebkha', 'Cinquième', 'Pas d''eau depuis ce matin.', now() - interval '5 hours', null),
+  (md5('moussa@example.com')::uuid, 'electricite', 'Tevragh Zeina', 'Ilot K', 'Coupure ce matin.', now() - interval '6 hours', now() - interval '4 hours'),
+  (md5('sidi@example.com')::uuid, 'eau', 'Ksar', 'Ksar ancien', 'Pas d''eau toute la nuit.', now() - interval '9 hours', now() - interval '5 hours');

@@ -6,11 +6,16 @@ import ReportPanel from "@/components/ReportPanel";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const { data, error } = await supabase
-    .from("reports")
-    .select("id, kind, moughataa, note, created_at, resolved_at")
-    .order("created_at", { ascending: false })
-    .limit(100);
+  const [reports, places] = await Promise.all([
+    supabase
+      .from("reports")
+      .select("id, kind, moughataa, quartier, note, created_at, resolved_at")
+      .order("created_at", { ascending: false })
+      .limit(100),
+    supabase.from("quartiers").select("moughataa, name").order("moughataa").order("id"),
+  ]);
+  const { data } = reports;
+  const error = reports.error || places.error;
 
   return (
     <>
@@ -20,7 +25,7 @@ export default async function Home() {
           Signalez une coupure d'eau ou de courant dans votre quartier. Tout le
           monde la voit tout de suite.
         </p>
-        <ReportPanel />
+        <ReportPanel quartiers={places.data ?? []} />
       </section>
 
       {error ? (

@@ -90,6 +90,9 @@ export default function Reports({ initial }) {
                 </span>
               </div>
               <h3 className={`${ui.h3} mt-3`}>{r.moughataa}</h3>
+              {r.quartier && r.quartier !== "Autre quartier" && (
+                <p className="mt-1 text-sm font-semibold text-ink-3">{r.quartier}</p>
+              )}
               {r.note && <p className="mt-2 text-sm text-ink-2">{r.note}</p>}
             </li>
           ))}
