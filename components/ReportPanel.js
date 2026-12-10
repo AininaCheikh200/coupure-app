@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { ui } from "@/components/ui";
 
@@ -19,6 +19,11 @@ function authError(error) {
 export default function ReportPanel({ quartiers }) {
   const [session, setSession] = useState(null);
   const [open, setOpen] = useState(false);
+  const panelRef = useRef(null);
+
+  useEffect(() => {
+    if (open) panelRef.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -28,20 +33,21 @@ export default function ReportPanel({ quartiers }) {
 
   if (!open) {
     return (
-      <button className={`${ui.button} mt-6`} onClick={() => setOpen(true)}>
+      <button className={`${ui.button} mt-3.5 sm:mt-4`} onClick={() => setOpen(true)}>
+        <span aria-hidden="true" className="relative size-4 rounded-full border border-yellow before:absolute before:inset-x-[3px] before:top-1/2 before:h-px before:-translate-y-1/2 before:bg-yellow after:absolute after:inset-y-[3px] after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-yellow" />
         Signaler une coupure
       </button>
     );
   }
 
   return (
-    <div className={`${ui.card} mt-6 max-w-md p-5`}>
+    <section ref={panelRef} tabIndex={-1} aria-labelledby="report-panel-title" className="mt-4 max-w-lg rounded-xl border border-edge bg-paper p-4 sm:p-5">
       {session ? (
         <SignedIn email={session.user.email} quartiers={quartiers} />
       ) : (
         <SignIn />
       )}
-    </div>
+    </section>
   );
 }
 
@@ -78,27 +84,27 @@ function SignedIn({ email, quartiers }) {
 
   return (
     <form onSubmit={submit}>
-      <h2 className={ui.h3}>Signaler une coupure</h2>
-      <p className="mt-2 text-sm text-ink-3">
+      <h2 id="report-panel-title" className={ui.h3}>Signaler une coupure</h2>
+      <p className="mt-1 text-sm wrap-anywhere text-ink-3">
         Connecté avec {email} ·{" "}
-        <button type="button" className="font-semibold text-ink underline" onClick={() => supabase.auth.signOut()}>
+        <button type="button" className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4" onClick={() => supabase.auth.signOut()}>
           Se déconnecter
         </button>
       </p>
 
-      <fieldset className="mt-4">
+      <fieldset className="mt-3">
         <legend className={ui.label}>Qu'est-ce qui est coupé ?</legend>
-        <div className="mt-1 grid grid-cols-2 gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2">
           {[
             ["electricite", "Électricité", "bg-yellow"],
             ["eau", "Eau", "bg-cyan"],
           ].map(([value, label, color]) => (
             <label
               key={value}
-              className={`${ui.buttonBase} cursor-pointer ${
+              className={`${ui.buttonBase} cursor-pointer px-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
                 kind === value
-                  ? `${color} border-edge-strong text-[#111]`
-                  : "bg-surface text-ink-3 hover:bg-surface-2"
+                  ? `${color} border-ink text-ink`
+                  : "bg-surface text-ink-2 hover:bg-surface-2"
               }`}
             >
               <input
@@ -109,14 +115,15 @@ function SignedIn({ email, quartiers }) {
                 onChange={() => setKind(value)}
                 className="sr-only"
               />
+              <span aria-hidden="true" className={`grid size-4 shrink-0 place-items-center rounded-full border ${kind === value ? "border-ink before:size-2 before:rounded-full before:bg-ink" : "border-ink-3"}`} />
               {label}
             </label>
           ))}
         </div>
       </fieldset>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <label className="block">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <label className="block min-w-0">
           <span className={ui.label}>Moughataa</span>
           <select
             className={`${ui.input} mt-1`}
@@ -133,7 +140,7 @@ function SignedIn({ email, quartiers }) {
             ))}
           </select>
         </label>
-        <label className="block">
+        <label className="block min-w-0">
           <span className={ui.label}>Quartier</span>
           <select
             className={`${ui.input} mt-1`}
@@ -154,7 +161,7 @@ function SignedIn({ email, quartiers }) {
         </label>
       </div>
 
-      <label className="mt-3 block">
+      <label className="mt-4 block">
         <span className={ui.label}>Précision (facultatif, 140 caractères max)</span>
         <input
           className={`${ui.input} mt-1`}
@@ -167,12 +174,12 @@ function SignedIn({ email, quartiers }) {
 
       {error && <p className={`${ui.error} mt-3`}>{error}</p>}
       {done && !error && (
-        <p className="mt-3 text-sm font-semibold text-success">
+        <p className="mt-3 text-sm font-semibold text-success" role="status">
           Merci, votre signalement est en ligne.
         </p>
       )}
 
-      <button className={`${ui.button} mt-4`} type="submit" disabled={busy}>
+      <button className={`${ui.button} mt-4 w-full sm:w-auto`} type="submit" disabled={busy}>
         {busy ? "Envoi…" : "Envoyer le signalement"}
       </button>
     </form>
@@ -204,8 +211,8 @@ function SignIn() {
         submit("signin");
       }}
     >
-      <h2 className={ui.h3}>Connectez-vous pour signaler</h2>
-      <p className="mt-2 text-sm text-ink-3">
+      <h2 id="report-panel-title" className={ui.h3}>Connectez-vous pour signaler</h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink-3">
         Un compte évite les faux signalements. Pas d'e-mail de confirmation.
       </p>
 
@@ -235,7 +242,7 @@ function SignIn() {
 
       {error && <p className={`${ui.error} mt-3`}>{error}</p>}
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 grid gap-2 min-[380px]:grid-cols-2">
         <button className={ui.button} type="submit" disabled={busy}>
           Se connecter
         </button>
