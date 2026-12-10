@@ -9,6 +9,7 @@ const rtf = new Intl.RelativeTimeFormat("fr", { numeric: "auto" });
 
 function timeAgo(date) {
   const minutes = Math.round((new Date(date) - Date.now()) / 60000);
+  if (minutes > -1) return "à l'instant";
   if (minutes > -60) return rtf.format(minutes, "minute");
   const hours = Math.round(minutes / 60);
   if (hours > -24) return rtf.format(hours, "hour");
