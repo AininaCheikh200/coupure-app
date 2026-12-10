@@ -1,6 +1,7 @@
 import { ui } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
 import Reports from "@/components/Reports";
+import ReportPanel from "@/components/ReportPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ export default async function Home() {
           Signalez une coupure d'eau ou de courant dans votre quartier. Tout le
           monde la voit tout de suite.
         </p>
+        <ReportPanel />
       </section>
 
       {error ? (
