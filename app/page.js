@@ -19,17 +19,19 @@ export default async function Home() {
 
   return (
     <>
-      <section>
-        <h1 className={ui.h1}>Les coupures à Nouakchott, en direct</h1>
-        <p className="mt-4 max-w-xl text-lg text-ink-2">
-          Signalez une coupure d'eau ou de courant dans votre quartier. Tout le
-          monde la voit tout de suite.
-        </p>
-        <ReportPanel quartiers={places.data ?? []} />
+      <section aria-labelledby="page-title" className="rounded-2xl border border-edge bg-surface p-5 sm:p-7 lg:px-9">
+        <div className="min-w-0">
+          <h1 id="page-title" className={ui.h1}>Les coupures à Nouakchott, en direct</h1>
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-2 sm:mt-3 sm:text-base">
+            Signalez une coupure d'eau ou de courant dans votre quartier. Tout le
+            monde la voit tout de suite.
+          </p>
+          <ReportPanel quartiers={places.data ?? []} />
+        </div>
       </section>
 
       {error ? (
-        <p className={`${ui.error} mt-8`}>
+        <p className={`${ui.error} mt-4`}>
           Impossible de charger les coupures : {error.message}
         </p>
       ) : (

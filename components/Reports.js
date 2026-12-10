@@ -52,20 +52,27 @@ export default function Reports({ initial }) {
   const failed = status === "CHANNEL_ERROR" || status === "TIMED_OUT";
 
   return (
-    <section className="mt-8">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className={ui.h2}>
-          {open.length} coupure{open.length > 1 ? "s" : ""} en cours
-        </h2>
-        <p className="text-sm text-ink-3">
-          {power} d'électricité · {water} d'eau
+    <section className="mt-4 sm:mt-5" aria-labelledby="active-cuts">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1.45fr_1fr_1fr] sm:gap-3">
+        <div className="col-span-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl bg-ink px-3.5 py-2.5 text-paper sm:col-span-1 sm:px-4 sm:py-3">
+          <h2 id="active-cuts" className={`${ui.h2} flex items-center gap-2.5`}>
+            <span className="text-3xl leading-none font-extrabold tracking-[-0.06em] tabular-nums sm:text-4xl">{open.length}</span>{" "}
+            <span>coupure{open.length > 1 ? "s" : ""} en cours</span>
+          </h2>
+          {status === "SUBSCRIBED" && (
+            <span className={`${ui.badge} shrink-0 bg-mint`}>
+              <span aria-hidden="true" className="size-2 rounded-full bg-success ring-2 ring-success/20" />
+              En direct
+            </span>
+          )}
+        </div>
+        <p className="flex items-center gap-2.5 rounded-xl border border-edge bg-yellow px-3.5 py-2.5 text-sm font-bold sm:px-4 sm:py-3">
+          <span className="text-2xl leading-none font-extrabold tracking-tight tabular-nums sm:text-4xl">{power}</span> d'électricité
         </p>
-        {status === "SUBSCRIBED" && (
-          <span className={`${ui.badge} bg-mint`}>
-            <span className="mr-1.5 size-2 animate-pulse rounded-full bg-success" />
-            En direct
-          </span>
-        )}
+        <span className="sr-only"> · </span>
+        <p className="flex items-center gap-2.5 rounded-xl border border-edge bg-cyan px-3.5 py-2.5 text-sm font-bold sm:px-4 sm:py-3">
+          <span className="text-2xl leading-none font-extrabold tracking-tight tabular-nums sm:text-4xl">{water}</span> d'eau
+        </p>
       </div>
 
       {failed && (
@@ -76,24 +83,25 @@ export default function Reports({ initial }) {
       )}
 
       {open.length === 0 ? (
-        <p className="mt-4 text-ink-3">Aucune coupure signalée en ce moment.</p>
+        <p className="mt-3 rounded-xl border border-dashed border-edge-strong px-4 py-5 text-center text-sm text-ink-2">Aucune coupure signalée en ce moment.</p>
       ) : (
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
           {open.map((r) => (
-            <li key={r.id} className={`${ui.card} p-4`}>
-              <div className="flex items-center justify-between gap-2">
+            <li key={r.id} className={`${ui.card} relative min-w-0 overflow-hidden py-3 pr-3.5 pl-4.5 sm:p-4 sm:pl-5`}>
+              <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1 ${KIND[r.kind].color}`} />
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <span className={`${ui.badge} ${KIND[r.kind].color}`}>
                   {KIND[r.kind].label}
                 </span>
-                <span className="text-xs text-ink-3" suppressHydrationWarning>
+                <time dateTime={r.created_at} className="text-sm text-ink-3" suppressHydrationWarning>
                   {timeAgo(r.created_at)}
-                </span>
+                </time>
               </div>
-              <h3 className={`${ui.h3} mt-3`}>{r.moughataa}</h3>
+              <h3 className={`${ui.h3} mt-2.5 wrap-anywhere`}>{r.moughataa}</h3>
               {r.quartier && r.quartier !== "Autre quartier" && (
-                <p className="mt-1 text-sm font-semibold text-ink-3">{r.quartier}</p>
+                <p className="mt-0.5 text-sm font-semibold wrap-anywhere text-ink-3">{r.quartier}</p>
               )}
-              {r.note && <p className="mt-2 text-sm text-ink-2">{r.note}</p>}
+              {r.note && <p className="mt-2 border-t border-edge pt-2 text-sm leading-relaxed wrap-anywhere text-ink-2">{r.note}</p>}
             </li>
           ))}
         </ul>
