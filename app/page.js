@@ -28,7 +28,7 @@ export default async function Home() {
           Impossible de charger les coupures : {error.message}
         </p>
       ) : (
-        <Reports reports={data} />
+        <Reports initial={data} />
       )}
     </>
   );

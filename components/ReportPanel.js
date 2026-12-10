@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { ui } from "@/components/ui";
 
@@ -59,7 +58,6 @@ function reportError(error) {
 }
 
 function SignedIn({ email }) {
-  const router = useRouter();
   const [kind, setKind] = useState("electricite");
   const [moughataa, setMoughataa] = useState("");
   const [note, setNote] = useState("");
@@ -78,7 +76,6 @@ function SignedIn({ email }) {
     if (error) return setError(reportError(error));
     setDone(true);
     setNote("");
-    router.refresh();
   }
 
   return (
